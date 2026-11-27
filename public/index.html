@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0d">
+    <meta name="description" content="Assistente local para SRE, engenharia de software e operações.">
+    <title>AI_SRE — Assistente SRE</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="AI_SRE, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M8 23.5V8.5l16 15v-15" />
+              <circle cx="8" cy="8.5" r="2" />
+              <circle cx="24" cy="23.5" r="2" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>AI_SRE</strong>
+            <small>ENGINEERING INTELLIGENCE</small>
+          </span>
+        </a>
+
+        <button id="clear-button" class="new-chat" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M10 4v12M4 10h12" />
+          </svg>
+          <span>Nova conversa</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <div class="sidebar-section">
+          <span class="section-label">SEU ESPAÇO</span>
+          <div class="sidebar-link active">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M3.5 5.5h13M3.5 10h9M3.5 14.5h6" />
+              <circle cx="15" cy="14" r="2.5" />
+            </svg>
+            <span>Assistente SRE</span>
+            <span class="active-indicator" aria-hidden="true"></span>
+          </div>
+          <div class="sidebar-link">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M5 3.5h7l3 3v10H5v-13Z" />
+              <path d="M12 3.5v3h3M7.5 10h5M7.5 13h5" />
+            </svg>
+            <span>Base de conhecimento</span>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+        <div class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M10 2.8v14.4M2.8 10h14.4M4.9 4.9l10.2 10.2m0-10.2L4.9 15.1" />
+            </svg>
+          </div>
+          <span class="section-label">CONHECIMENTO INTERNO</span>
+          <p>Adicione runbooks e padrões da equipe em <code>knowledge/</code>.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="local-status">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Ambiente local</span>
+          </div>
+          <span class="version-label">AI_SRE <span>·</span> MVP 0.1</span>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-label="Conversa com o assistente">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" /></svg>
+            <strong>Assistente SRE</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="model-badge"><span aria-hidden="true"></span> SRE INTELLIGENCE</span>
+            <span class="topbar-divider" aria-hidden="true"></span>
+            <button class="avatar-button" type="button" aria-label="Perfil local">U</button>
+          </div>
+        </header>
+
+        <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions text">
+          <div class="welcome" id="welcome">
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="hero-core">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M8 23.5V8.5l16 15v-15" />
+                  <circle cx="8" cy="8.5" r="2" />
+                  <circle cx="24" cy="23.5" r="2" />
+                </svg>
+              </div>
+              <span class="orbit-spark spark-one"></span>
+              <span class="orbit-spark spark-two"></span>
+            </div>
+            <span class="welcome-kicker"><span></span> SEU PARCEIRO DE ENGENHARIA</span>
+            <h1>Construa com confiança.<br><em>Opere com inteligência.</em></h1>
+            <p class="welcome-description">Orientação prática para sistemas resilientes, software de qualidade e decisões melhores.</p>
+
+            <div class="suggestion-grid">
+              <button type="button" class="suggestion" data-prompt="Como definir um SLO para uma API?">
+                <span class="suggestion-icon icon-orange" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 15.5V10m4.7 5.5V5m4.6 10.5V8m4.7 7.5V3" /><path d="m2.5 7 4-3 4 2 6.5-4" /></svg>
+                </span>
+                <span><strong>Confiabilidade</strong><small>Defina SLOs e error budgets</small></span>
+                <svg class="suggestion-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m-4-4 4 4-4 4" /></svg>
+              </button>
+              <button type="button" class="suggestion" data-prompt="O que incluir em um post-mortem sem culpados?">
+                <span class="suggestion-icon icon-gold" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v7l4 2" /><circle cx="10" cy="10" r="7" /></svg>
+                </span>
+                <span><strong>Resposta a incidentes</strong><small>Aprenda com post-mortems</small></span>
+                <svg class="suggestion-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m-4-4 4 4-4 4" /></svg>
+              </button>
+              <button type="button" class="suggestion" data-prompt="Como reduzir o risco de uma mudança em produção?">
+                <span class="suggestion-icon icon-red" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.8 17 6v4.2c0 3.3-2.2 5.7-7 7-4.8-1.3-7-3.7-7-7V6l7-3.2Z" /><path d="m7 10 2 2 4-4" /></svg>
+                </span>
+                <span><strong>Entrega segura</strong><small>Reduza o risco de deploys</small></span>
+                <svg class="suggestion-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m-4-4 4 4-4 4" /></svg>
+              </button>
+              <button type="button" class="suggestion" data-prompt="Quais métricas de negócio devo acompanhar para validar uma melhoria de produto?">
+                <span class="suggestion-icon icon-violet" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M3 16V9m4.7 7V4m4.6 12v-5m4.7 5V6" /></svg>
+                </span>
+                <span><strong>Métricas de negócio</strong><small>Meça impacto e resultados</small></span>
+                <svg class="suggestion-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 10h10m-4-4 4 4-4 4" /></svg>
+              </button>
+            </div>
+            <p class="welcome-footnote"><span aria-hidden="true">✳</span> Respostas ancoradas nos seus documentos e em boas práticas de engenharia.</p>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="message-input">Sua pergunta</label>
+            <textarea id="message-input" name="message" rows="1" maxlength="8000" placeholder="Pergunte qualquer coisa sobre SRE, software ou negócio..." required></textarea>
+            <div class="composer-bottom">
+              <div class="composer-hint">
+                <span class="hint-spark" aria-hidden="true">✳</span>
+                <span>A AI_SRE pode errar. Valide antes de agir.</span>
+              </div>
+              <div class="composer-controls">
+                <span class="keyboard-hint"><kbd>↵</kbd> enviar <kbd>⇧ ↵</kbd> nova linha</span>
+                <button id="send-button" type="submit" aria-label="Enviar mensagem">
+                  <span class="send-label">Enviar</span>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 12-6-4 12-2.5-5.5L4 10Z" /><path d="m9.5 10.5 3.5-3.5" /></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <p class="composer-caption">AI_SRE <span>·</span> SEU ASSISTENTE PRIVADO DE ENGENHARIA</p>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
